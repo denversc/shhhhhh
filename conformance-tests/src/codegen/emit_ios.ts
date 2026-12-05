@@ -17,34 +17,70 @@ function escapeSwiftString(value: string): string {
     .replace(/\t/g, "\\t");
 }
 
+function formatCall(indent: string, callee: string, args: string[]): string[] {
+  const singleLine = `${indent}${callee}(${args.join(", ")})`;
+  if (singleLine.length <= 100) {
+    return [singleLine];
+  }
+  const argIndent = `${indent}  `;
+  return [
+    `${indent}${callee}(`,
+    ...args.map((arg, index) => `${argIndent}${arg}${index < args.length - 1 ? "," : ""}`),
+    `${indent})`,
+  ];
+}
+
 function emitSteps(steps: IrStep[], indent: string): string[] {
   const lines: string[] = [];
   for (const step of steps) {
     switch (step.op) {
       case "launchApp":
-        lines.push(`${indent}driver.launchApp(resetStorage: ${step.resetStorage})`);
+        lines.push(
+          ...formatCall(indent, "driver.launchApp", [`resetStorage: ${step.resetStorage}`]),
+        );
         break;
       case "expectTextVisible":
-        lines.push(`${indent}driver.expectTextVisible("${escapeSwiftString(step.text)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectTextVisible", [`"${escapeSwiftString(step.text)}"`]),
+        );
         break;
       case "expectTextNotVisible":
-        lines.push(`${indent}driver.expectTextNotVisible("${escapeSwiftString(step.text)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectTextNotVisible", [
+            `"${escapeSwiftString(step.text)}"`,
+          ]),
+        );
         break;
       case "expectElementVisible":
-        lines.push(`${indent}driver.expectElementVisible("${escapeSwiftString(step.id)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectElementVisible", [`"${escapeSwiftString(step.id)}"`]),
+        );
         break;
       case "expectElementNotVisible":
-        lines.push(`${indent}driver.expectElementNotVisible("${escapeSwiftString(step.id)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectElementNotVisible", [
+            `"${escapeSwiftString(step.id)}"`,
+          ]),
+        );
         break;
       case "expectElementEnabled":
-        lines.push(`${indent}driver.expectElementEnabled("${escapeSwiftString(step.id)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectElementEnabled", [`"${escapeSwiftString(step.id)}"`]),
+        );
         break;
       case "expectElementDisabled":
-        lines.push(`${indent}driver.expectElementDisabled("${escapeSwiftString(step.id)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectElementDisabled", [
+            `"${escapeSwiftString(step.id)}"`,
+          ]),
+        );
         break;
       case "expectElementTextContains":
         lines.push(
-          `${indent}driver.expectElementTextContains("${escapeSwiftString(step.id)}", "${escapeSwiftString(step.text)}")`,
+          ...formatCall(indent, "driver.expectElementTextContains", [
+            `"${escapeSwiftString(step.id)}"`,
+            `"${escapeSwiftString(step.text)}"`,
+          ]),
         );
         break;
       case "platformOnly":

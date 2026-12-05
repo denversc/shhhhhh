@@ -23,34 +23,74 @@ function escapeKotlinString(value: string): string {
     .replace(/\t/g, "\\t");
 }
 
+function formatCall(indent: string, callee: string, args: string[]): string[] {
+  const singleLine = `${indent}${callee}(${args.join(", ")})`;
+  if (singleLine.length <= 100) {
+    return [singleLine];
+  }
+  const argIndent = `${indent}  `;
+  return [
+    `${indent}${callee}(`,
+    ...args.map((arg, index) => `${argIndent}${arg}${index < args.length - 1 ? "," : ""}`),
+    `${indent})`,
+  ];
+}
+
 function emitSteps(steps: IrStep[], indent: string): string[] {
   const lines: string[] = [];
   for (const step of steps) {
     switch (step.op) {
       case "launchApp":
-        lines.push(`${indent}driver.launchApp(resetStorage = ${step.resetStorage})`);
+        lines.push(
+          ...formatCall(indent, "driver.launchApp", [`resetStorage = ${step.resetStorage}`]),
+        );
         break;
       case "expectTextVisible":
-        lines.push(`${indent}driver.expectTextVisible("${escapeKotlinString(step.text)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectTextVisible", [`"${escapeKotlinString(step.text)}"`]),
+        );
         break;
       case "expectTextNotVisible":
-        lines.push(`${indent}driver.expectTextNotVisible("${escapeKotlinString(step.text)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectTextNotVisible", [
+            `"${escapeKotlinString(step.text)}"`,
+          ]),
+        );
         break;
       case "expectElementVisible":
-        lines.push(`${indent}driver.expectElementVisible("${escapeKotlinString(step.id)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectElementVisible", [
+            `"${escapeKotlinString(step.id)}"`,
+          ]),
+        );
         break;
       case "expectElementNotVisible":
-        lines.push(`${indent}driver.expectElementNotVisible("${escapeKotlinString(step.id)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectElementNotVisible", [
+            `"${escapeKotlinString(step.id)}"`,
+          ]),
+        );
         break;
       case "expectElementEnabled":
-        lines.push(`${indent}driver.expectElementEnabled("${escapeKotlinString(step.id)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectElementEnabled", [
+            `"${escapeKotlinString(step.id)}"`,
+          ]),
+        );
         break;
       case "expectElementDisabled":
-        lines.push(`${indent}driver.expectElementDisabled("${escapeKotlinString(step.id)}")`);
+        lines.push(
+          ...formatCall(indent, "driver.expectElementDisabled", [
+            `"${escapeKotlinString(step.id)}"`,
+          ]),
+        );
         break;
       case "expectElementTextContains":
         lines.push(
-          `${indent}driver.expectElementTextContains("${escapeKotlinString(step.id)}", "${escapeKotlinString(step.text)}")`,
+          ...formatCall(indent, "driver.expectElementTextContains", [
+            `"${escapeKotlinString(step.id)}"`,
+            `"${escapeKotlinString(step.text)}"`,
+          ]),
         );
         break;
       case "platformOnly":

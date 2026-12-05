@@ -34,7 +34,9 @@ class OnboardingConformanceTest {
     driver.launchApp(resetStorage = true)
     driver.expectTextVisible("shhhhhh")
     driver.expectTextVisible("Welcome to shhhhhh")
-    driver.expectTextVisible("Private end-to-end encryption for your text messages. To initialize your key, scribble or tap randomly in the box:")
+    driver.expectTextVisible(
+      "Private end-to-end encryption for your text messages. To initialize your key, scribble or tap randomly in the box:"
+    )
     driver.expectElementVisible("entropy_canvas")
     driver.expectTextVisible("Scribble or tap randomly here")
     driver.expectTextNotVisible("Entropy Collection")
