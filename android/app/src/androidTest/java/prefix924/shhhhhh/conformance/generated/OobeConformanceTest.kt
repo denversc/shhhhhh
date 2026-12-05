@@ -1,5 +1,5 @@
 // GENERATED FILE — DO NOT EDIT.
-// Source: conformance-tests/src/conformance_tests/onboarding.ts
+// Source: conformance-tests/src/conformance_tests/oobe.ts
 // Regenerate with: ./scripts/generate_conformance_tests.zsh
 
 package prefix924.shhhhhh.conformance.generated
@@ -14,7 +14,7 @@ import org.junit.runner.RunWith
 import prefix924.shhhhhh.conformance.ConformanceTestDriver
 
 @RunWith(AndroidJUnit4::class)
-class OnboardingConformanceTest {
+class OobeConformanceTest {
   @get:Rule val composeTestRule = createEmptyComposeRule()
 
   private lateinit var driver: ConformanceTestDriver

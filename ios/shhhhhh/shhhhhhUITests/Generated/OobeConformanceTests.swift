@@ -1,10 +1,10 @@
 // GENERATED FILE — DO NOT EDIT.
-// Source: conformance-tests/src/conformance_tests/onboarding.ts
+// Source: conformance-tests/src/conformance_tests/oobe.ts
 // Regenerate with: ./scripts/generate_conformance_tests.zsh
 
 import XCTest
 
-final class OnboardingConformanceTests: XCTestCase {
+final class OobeConformanceTests: XCTestCase {
   override func setUpWithError() throws {
     continueAfterFailure = false
   }
