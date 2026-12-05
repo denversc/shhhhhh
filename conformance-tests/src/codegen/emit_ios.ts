@@ -76,11 +76,8 @@ export function emitIosSuite(suite: IrSuite): string {
     "import XCTest",
     "",
     `final class ${className}: XCTestCase {`,
-    "  private var driver: ConformanceTestDriver!",
-    "",
     "  override func setUpWithError() throws {",
     "    continueAfterFailure = false",
-    "    driver = ConformanceTestDriver()",
     "  }",
   ];
 
@@ -98,6 +95,7 @@ export function emitIosSuite(suite: IrSuite): string {
 
     lines.push("  @MainActor");
     lines.push(`  func ${methodName}() throws {`);
+    lines.push("    let driver = ConformanceTestDriver()");
     lines.push(...emitSteps(testCase.steps, "    "));
     lines.push("  }");
   }

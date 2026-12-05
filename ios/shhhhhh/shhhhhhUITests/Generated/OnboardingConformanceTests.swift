@@ -5,15 +5,13 @@
 import XCTest
 
 final class OnboardingConformanceTests: XCTestCase {
-  private var driver: ConformanceTestDriver!
-
   override func setUpWithError() throws {
     continueAfterFailure = false
-    driver = ConformanceTestDriver()
   }
 
   @MainActor
   func testFirstLaunchShowsEntropyScreen() throws {
+    let driver = ConformanceTestDriver()
     driver.launchApp(resetStorage: true)
     driver.expectTextVisible("shhhhhh")
     driver.expectTextVisible("Welcome to shhhhhh")
