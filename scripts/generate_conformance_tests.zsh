@@ -1,9 +1,8 @@
 #!/usr/bin/env zsh
 
 emulate -L zsh
-setopt errexit nounset pipefail extendedglob
-
 source "${0:A:h}/util/say.zsh"
+setopt errexit nounset pipefail extendedglob
 
 typeset -r shhhhhh_root_dir="${0:A:h:h}"
 typeset -r conformance_dir="${shhhhhh_root_dir}/conformance-tests"

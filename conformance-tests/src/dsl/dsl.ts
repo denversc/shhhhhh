@@ -22,10 +22,11 @@ export function endSuite(): IrSuite {
 }
 
 function recordStep(step: IrStep): void {
-  if (activeTest === null || activeStepStack.length === 0) {
+  const currentSteps = activeStepStack.at(-1);
+  if (activeTest === null || currentSteps === undefined) {
     throw new Error(`DSL call '${step.op}' must be invoked inside a test(...) block`);
   }
-  activeStepStack[activeStepStack.length - 1].push(step);
+  currentSteps.push(step);
 }
 
 export function test(name: string, fn: () => void): void {

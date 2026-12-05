@@ -4,13 +4,13 @@ function toPascalCase(snake: string): string {
   return snake
     .split("_")
     .filter((part) => part.length > 0)
-    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join("");
 }
 
 function toCamelCase(snake: string): string {
   const pascal = toPascalCase(snake);
-  return pascal.length === 0 ? pascal : pascal[0].toLowerCase() + pascal.slice(1);
+  return pascal.length === 0 ? pascal : pascal.charAt(0).toLowerCase() + pascal.slice(1);
 }
 
 function escapeKotlinString(value: string): string {
