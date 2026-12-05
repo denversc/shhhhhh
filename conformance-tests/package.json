@@ -1,0 +1,17 @@
+{
+  "name": "shhhhhh-conformance-tests",
+  "private": true,
+  "description": "Cross-platform conformance test specifications and native test codegen for shhhhhh",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "generate": "node src/codegen/generate.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  }
+}

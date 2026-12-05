@@ -97,6 +97,8 @@ internal const val ENTROPY_PROGRESS_SECTION_TAG = "entropy_progress_section"
 internal const val ENTROPY_PERCENTAGE_TEXT_TAG = "entropy_percentage_text"
 internal const val ENTROPY_PROGRESS_BAR_TAG = "entropy_progress_bar"
 internal const val ENTROPY_SWIPE_HINT_TAG = "entropy_swipe_hint"
+internal const val KEYGEN_ACTION_BUTTON_TAG = "keygen_action_button"
+internal const val RESTORE_BACKUP_BUTTON_TAG = "restore_backup_button"
 
 internal class EntropyAccumulator {
   private val digest: MessageDigest = MessageDigest.getInstance("SHA-256")
@@ -472,7 +474,7 @@ fun OnboardingScreen(onComplete: (CryptoKeyPair) -> Unit, modifier: Modifier = M
             disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
             disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
           ),
-        modifier = Modifier.fillMaxWidth().height(50.dp),
+        modifier = Modifier.fillMaxWidth().height(50.dp).testTag(KEYGEN_ACTION_BUTTON_TAG),
       ) {
         when {
           isKeyReady -> {
@@ -521,6 +523,7 @@ fun OnboardingScreen(onComplete: (CryptoKeyPair) -> Unit, modifier: Modifier = M
             showRestoreDialog = true
           },
           enabled = !isGenerating && !(hasReachedFullEntropy && !isKeyReady),
+          modifier = Modifier.testTag(RESTORE_BACKUP_BUTTON_TAG),
         ) {
           Text(text = "Restore from Backup", fontSize = 14.sp, fontWeight = FontWeight.Medium)
         }
