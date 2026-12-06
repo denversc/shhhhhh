@@ -15,7 +15,7 @@
 // limitations under the License.
 
 import { Command } from "commander";
-import path from "node:path";
+import * as path from "node:path";
 import { generateIcon } from "./generator.ts";
 import { createLogger } from "./logging.ts";
 

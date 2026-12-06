@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import fs from "node:fs/promises";
-import path from "node:path";
+import * as fs from "node:fs/promises";
+import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import nunjucks from "nunjucks";
 import sharp from "sharp";
@@ -103,7 +103,7 @@ export async function generateIcon(
       if (mipmapMatch) {
         const density = mipmapMatch[1];
         const isRound = Boolean(mipmapMatch[2]);
-        const size = DENSITY_SIZES[density];
+        const size = density !== undefined ? DENSITY_SIZES[density] : undefined;
 
         if (!size) {
           throw new Error(
