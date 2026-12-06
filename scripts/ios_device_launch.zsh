@@ -9,9 +9,8 @@
 #       installed (i.e. at the onboarding / entropy collection screen).
 
 emulate -L zsh
-setopt errexit nounset pipefail extendedglob
-
 source "${0:A:h}/util/say.zsh"
+setopt errexit nounset pipefail extendedglob
 
 typeset -r bundle_id="prefix924.shhhhhh"
 

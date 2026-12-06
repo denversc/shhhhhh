@@ -15,9 +15,8 @@
 # limitations under the License.
 
 emulate -L zsh
-setopt errexit nounset pipefail extendedglob
-
 source "${0:A:h}/util/say.zsh"
+setopt errexit nounset pipefail extendedglob
 
 typeset -r shhhhhh_root_dir="${0:A:h:h}"
 

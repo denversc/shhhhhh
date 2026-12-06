@@ -15,9 +15,8 @@
 # limitations under the License.
 
 emulate -L zsh
-setopt errexit nounset pipefail extendedglob
-
 source "${0:A:h}/util/say.zsh"
+setopt errexit nounset pipefail extendedglob
 
 typeset ignore_x86_cpu_requirement=0
 
